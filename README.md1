@@ -1,0 +1,17 @@
+# Smart Assistive Navigation Cap
+
+Wearable prototype covering ~180° with 4 ultrasonic sensors, 4 LEDs, and DFPlayer Mini audio alerts.
+
+## Pin Mapping (ATmega328P / 16 MHz)
+- Triggers: `PD2`, `PD4`, `PD6`, `PB0`
+- Echoes: `PD3`, `PD5`, `PD7`, `PB1`
+- LEDs: `PC0`–`PC3`
+- DFPlayer serial TX: `PB3`
+
+## Audio Files
+Put `0001.mp3`–`0004.mp3` inside an `mp3/` folder on the microSD card.
+
+## Build & Flash
+```bash
+avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL smart_cap.c -o smart_cap.elf
+avr-objcopy -O ihex -R .eeprom smart_cap.elf smart_cap.hex
